@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERBIUM (Er - 68) - Sợi Quang EDFA 1550 nm &amp; Quang Phổ Lượng Tử</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        er: {
+                            rose: '#f43f5e',
+                            pink: '#fb7185',
+                            cyan: '#06b6d4',
+                            sky: '#38bdf8',
+                            violet: '#a855f7',
+                        }
+                    },
+                    boxShadow: {
+                        'er-rose': '0 0 28px rgba(244, 63, 94, 0.36), 0 0 56px rgba(6, 182, 212, 0.18)',
+                        'er-laser': '0 0 28px rgba(6, 182, 212, 0.36), 0 0 56px rgba(244, 63, 94, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Lưới tọa độ quang học tinh tế trên nền slate-950 */
+        .optical-grid {
+            background-color: #020617;
+            background-image:
+                linear-gradient(to right, rgba(244, 63, 94, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+    </style>
+</head>
+<body class="optical-grid text-slate-200 font-sans antialiased selection:bg-rose-500/30 selection:text-rose-200 overflow-x-hidden">
+
+    <!-- Ánh sáng quang phổ hồng-đỏ Er³⁺ & xanh lam sợi quang -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-44 -left-44 w-[32rem] h-[32rem] bg-rose-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-44 w-[36rem] h-[36rem] bg-cyan-500/12 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-pink-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG DÍNH PHÍA TRÊN -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/85 border-b border-rose-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Huy hiệu Er-68 -->
+                <a href="#overview" class="flex items-center gap-3 group flex-shrink-0">
+                    <span class="px-2.5 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-pink-400 to-cyan-400 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm shadow-er-rose group-hover:scale-105 transition-transform">
+                        68 Er
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold tracking-wider text-white text-sm sm:text-base leading-none">
+                            ERBIUM
+                        </span>
+                        <span class="text-[10px] font-mono text-rose-400 tracking-widest mt-0.5">
+                            LANTHANIDE • EDFA 1550 nm
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng mượt mà -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-rose-400 transition-colors">Tổng quan</a>
+                    <a href="#atom-model" class="hover:text-cyan-400 transition-colors">Mô hình nguyên tử</a>
+                    <a href="#properties-history" class="hover:text-pink-400 transition-colors">Tính chất &amp; Lịch sử</a>
+                    <a href="#edfa-lab" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 hover:bg-rose-500/25 hover:shadow-er-rose transition-all flex items-center gap-1.5">
+                        <i data-lucide="radio-tower" class="w-4 h-4 text-cyan-400"></i> Phòng thí nghiệm EDFA (1550 nm)
+                    </a>
+                    <a href="#applications-quiz" class="hover:text-sky-400 transition-colors">Ứng dụng &amp; Trắc nghiệm</a>
+                </div>
+
+                <!-- Nút nhảy nhanh trên thiết bị di động -->
+                <div class="md:hidden">
+                    <a href="#edfa-lab" class="px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs font-mono">
+                        EDFA 1550nm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION & THẺ TUẦN HOÀN TƯƠNG TÁC Er-68 -->
+    <header id="overview" class="relative z-10 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/80 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Nội dung giới thiệu & các thông số nguyên tố -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/85 backdrop-blur-md border border-rose-500/35 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                        <span class="text-rose-300">NHÓM LANTHANIDE / ĐẤT HIẾM • Z = 68</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-cyan-300">KHUẾCH ĐẠI QUANG 1550 nm</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-rose-300 via-pink-200 to-cyan-300">
+                            ERBIUM (Er - 68)
+                        </span>
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-semibold text-slate-300 mt-2">
+                            Xương Sống Quang Học Của Mạng Viễn Thông 1550 nm
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Sở hữu cấu hình electron <span class="font-mono text-rose-300 font-semibold">[Xe] 4f¹² 6s²</span> và các mức năng lượng 4f được che chắn tốt, ion <span class="font-mono text-rose-400 font-semibold">Er³⁺</span> mang sắc hồng dịu đặc trưng và phát xạ quang học quanh <strong class="text-cyan-300">1550 nm</strong> — trùng đúng cửa sổ suy hao thấp nhất của sợi quang silica, giúp truyền tín hiệu internet xuyên đại dương mà không cần chuyển đổi sang tín hiệu điện.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <div class="flex flex-wrap gap-4 pt-1">
+                        <a href="#edfa-lab" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-rose-500 via-pink-500 to-cyan-400 text-slate-950 font-bold text-sm sm:text-base shadow-er-rose hover:scale-[1.02] transition-all flex items-center gap-2">
+                            <i data-lucide="zap" class="w-4 h-4"></i> Thí Nghiệm Sợi Quang EDFA (1550 nm)
+                        </a>
+                        <a href="#atom-model" class="px-6 py-3.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-cyan-400/40 hover:border-cyan-400 text-cyan-200 font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i data-lucide="atom" class="w-4 h-4 text-cyan-400"></i> Mô Hình Nguyên Tử Er-166
+                        </a>
+                    </div>
+
+                    <!-- Bảng thông số cốt lõi của Erbium -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4">
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-rose-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Số hiệu / Khối lượng</div>
+                            <div class="text-sm sm:text-base font-mono font-extrabold text-rose-300 mt-1">Z = 68 • ~167,26 u</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Lanthanide (Đất hiếm)</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-rose-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Cấu hình e⁻</div>
+                            <div class="text-xs sm:text-sm font-mono font-bold text-white mt-1.5">[Xe] 4f¹² 6s²</div>
+                            <div class="text-[10px] text-rose-300 mt-0.5">2,8,18,30,8,2</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-cyan-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Khối lượng riêng</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-cyan-300 mt-1">~9,07 g/cm³</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">Kim loại bạc dẻo</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-pink-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm nóng chảy</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-pink-300 mt-1">~1.529 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">1.802 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-sky-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Điểm sôi</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-sky-300 mt-1">~2.868 °C</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">3.141 K</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-rose-400/40 transition-colors">
+                            <div class="text-[10px] font-mono text-slate-400 uppercase">Bước sóng EDFA</div>
+                            <div class="text-base sm:text-lg font-mono font-extrabold text-rose-400 mt-1">~1550 nm</div>
+                            <div class="text-[10px] text-cyan-300 mt-0.5">C-band viễn thông</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ nguyên tố Er-68 tương tác (Nhấp để chuyển đổi chế độ) -->
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div id="erPeriodicCard" role="button" tabindex="0"
+                        title="Nhấp để chuyển đổi giữa Ion Er³⁺ (Sắc hồng đặc trưng & Phát xạ 1550 nm) và Kim loại Er (Ánh bạc dẻo & Hạt nhân sợi quang)"
+                        class="relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-rose-400/65 shadow-er-rose transition-all duration-500 hover:scale-[1.02]">
+
+                        <div class="flex justify-between items-start">
+                            <span id="cardAtomicNumber" class="font-mono text-4xl font-extrabold text-rose-400 transition-colors">68</span>
+                            <div class="text-right">
+                                <span id="cardModeBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-mono text-xs border border-rose-400/40 transition-all">
+                                    Ion Er³⁺ • Hồng &amp; 1550 nm
+                                </span>
+                                <div class="text-xs font-mono text-slate-400 mt-1.5">2, 8, 18, 30, 8, 2</div>
+                            </div>
+                        </div>
+
+                        <div class="my-7 text-center">
+                            <div id="cardSymbol" class="font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-rose-200 to-rose-500 drop-shadow-[0_0_20px_rgba(244,63,94,0.65)] transition-all duration-500">
+                                Er
+                            </div>
+                            <div class="text-xl font-display font-bold tracking-widest text-white uppercase mt-2">
+                                Erbium
+                            </div>
+                            <div id="cardModeSubtitle" class="text-xs font-mono text-rose-300 mt-1.5">
+                                Sắc hồng muối Er³⁺ • Phát xạ ~1550 nm
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px]">Nguyên tử khối</span>
+                                <span class="text-white font-bold text-sm">~167,26 u</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-400 block text-[10px]">Cấu hình / Vai trò</span>
+                                <span id="cardModeMeta" class="text-cyan-300 font-bold text-sm">4f¹¹ • EDFA</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 text-center text-[11px] font-mono text-slate-400">
+                            <i data-lucide="repeat" class="w-3.5 h-3.5 inline mr-1 text-rose-400"></i> Nhấp thẻ để đổi chế độ Er³⁺ / Kim loại Er
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+        <!-- 3. MÔ HÌNH NGUYÊN TỬ ERBIUM-166 (HTML5 CANVAS) -->
+        <section id="atom-model" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-rose-400 to-cyan-400 shadow-er-rose"></span>
+                        Mô Hình Nguyên Tử Erbium-166 Tương Tác
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Hạt nhân đồng vị <span class="text-rose-300 font-mono">¹⁶⁶Er</span> gồm <span class="text-rose-400 font-mono">68 proton</span> và <span class="text-slate-200 font-mono">98 neutron</span> rung động nhẹ tại tâm, bao quanh bởi <span class="text-cyan-300 font-mono">68 electron</span> trên 6 lớp vỏ (<span class="font-mono text-white">2, 8, 18, 30, 8, 2</span>), làm nổi bật phân lớp <span class="font-mono text-rose-300">4f¹²</span> (12 electron lớp 4f).
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-300 bg-slate-900/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span> Proton (68)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Neutron (98)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block shadow-[0_0_8px_#22d3ee]"></span> Electron (68 • 12 e⁻ 4f)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-900/60 backdrop-blur-xl border border-slate-800 rounded-3xl p-4 sm:p-6">
+                <!-- Khung Canvas Nguyên tử Er-166 -->
+                <div class="lg:col-span-8 relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[400px] sm:min-h-[500px]" id="atom-canvas-wrapper">
+                    <canvas id="erAtomCanvas" class="w-full h-full block"></canvas>
+
+                    <!-- HUD thông tin nguyên tử -->
+                    <div class="absolute top-3 left-3 pointer-events-none font-mono text-[11px] sm:text-xs bg-slate-950/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-800 space-y-0.5">
+                        <div class="text-slate-300">HẠT NHÂN: <span class="text-rose-300">¹⁶⁶Er (68p + 98n)</span></div>
+                        <div id="erPhotonHud" class="text-cyan-400">KÍCH THÍCH &amp; PHÁT XẠ PHOTON: ĐANG BẬT</div>
+                    </div>
+                </div>
+
+                <!-- Bảng điều khiển & bảng tóm tắt phân bố electron từng lớp vỏ -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-4 h-4 text-cyan-400"></i> Điều Khiển Nguyên Tử
+                            </h3>
+                            <button type="button" id="erPlayPauseBtn"
+                                class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold hover:bg-rose-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                <i id="erPlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                                <span id="erPlayPauseText">Tạm dừng</span>
+                            </button>
+                        </div>
+
+                        <!-- Thanh trượt tốc độ quay -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <label for="erSpeedSlider" class="text-slate-300 font-medium">Tốc độ quay electron</label>
+                                <span id="erSpeedValue" class="font-mono text-cyan-400 font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="erSpeedSlider" min="0.1" max="3" step="0.1" value="1"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                        </div>
+
+                        <!-- Bật/tắt đường quỹ đạo -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Hiển thị đường quỹ đạo</div>
+                                <div class="text-[11px] text-slate-400">6 lớp vỏ K → P</div>
+                            </div>
+                            <button type="button" id="toggleErOrbitsBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cyan-400 transition-colors duration-200">
+                                <span id="toggleErOrbitsKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Bật/tắt hiệu ứng kích thích & phát xạ photon hồng ngoại/ánh sáng -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-rose-500/30">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Kích thích &amp; phát xạ photon</div>
+                                <div class="text-[11px] text-slate-400">Bơm năng lượng &amp; xung photon 4f</div>
+                            </div>
+                            <button type="button" id="toggleErPhotonBtn" aria-pressed="true"
+                                class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-rose-500 transition-colors duration-200">
+                                <span id="toggleErPhotonKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-slate-950 shadow transition duration-200 translate-x-5"></span>
+                            </button>
+                        </div>
+
+                        <!-- Chuyển đổi góc nhìn 2D / 3D nghiêng -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">Chuyển đổi góc nhìn 2D / 3D</div>
+                                <div class="text-[11px] text-slate-400">Mặt phẳng hoặc góc nghiêng 3D</div>
+                            </div>
+                            <button type="button" id="toggleEr3DBtn"
+                                class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold hover:bg-cyan-500/30 transition-all cursor-pointer">
+                                Góc nhìn: 3D
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bảng tóm tắt phân bố electron từng lớp vỏ (2, 8, 18, 30, 8, 2) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400 uppercase">Phân bố electron từng lớp</span>
+                            <span class="text-rose-300 font-bold">4f¹² • Tổng 68 e⁻</span>
+                        </div>
+                        <div class="grid grid-cols-6 gap-1.5 text-center font-mono">
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">K (n=1)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">L (n=2)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">M (n=3)</div>
+                                <div class="text-xs font-bold text-white">18</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-rose-950/70 border border-rose-400/50">
+                                <div class="text-[10px] text-rose-300">N (4f¹²)</div>
+                                <div class="text-xs font-bold text-rose-200">30</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">O (n=5)</div>
+                                <div class="text-xs font-bold text-white">8</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="text-[10px] text-slate-400">P (n=6)</div>
+                                <div class="text-xs font-bold text-white">2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. LỊCH SỬ, TÍNH CHẤT & PHỔ HẤP THỤ / PHÁT XẠ Er³⁺ -->
+        <section id="properties-history" class="scroll-mt-20 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Lịch sử phát hiện 1843 & tinh chế -->
+                <div class="lg:col-span-6 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 hover:border-rose-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400">
+                                <i data-lucide="history" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Lịch Sử Khám Phá (1843) &amp; Tinh Chế</h2>
+                                <p class="text-xs font-mono text-slate-400">Carl Gustaf Mosander • Mỏ khoáng vật Ytterby, Thụy Điển</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                            <p>
+                                Năm <strong class="text-white">1843</strong>, nhà hóa học người Thụy Điển <strong class="text-rose-300">Carl Gustaf Mosander</strong> đã tách các phân đoạn khác nhau từ quặng đất hiếm (yttria) khai thác tại <strong class="text-cyan-300">Ytterby</strong>, Thụy Điển, đặt dấu mốc đầu tiên cho việc phát hiện nguyên tố <strong class="text-white">Erbium</strong> (tên gọi cũng xuất phát từ địa danh Ytterby).
+                            </p>
+                            <p>
+                                Do tính chất hóa học rất gần gũi với các nguyên tố lanthanide lân cận, việc làm sạch hoàn toàn hợp chất Erbium và điều chế kim loại Erbium tinh khiết (thường bằng phương pháp khử <span class="font-mono text-rose-300">ErCl₃</span> hoặc <span class="font-mono text-rose-300">ErF₃</span> khan với kim loại canxi) chỉ đạt được trọn vẹn vào đầu thế kỷ 20 nhờ các kỹ thuật tách chiết và trao đổi ion hiện đại.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-rose-950/35 border border-rose-400/25 text-xs text-rose-200 flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-rose-400 flex-shrink-0"></i>
+                        <span><strong>Sắc hồng đặc trưng của Er³⁺:</strong> Nhiều muối ngậm nước và dung dịch chứa ion <span class="font-mono text-rose-300 font-bold">Er³⁺</span> có màu hồng nhạt đẹp mắt do các chuyển dời điện tử bên trong phân lớp 4f.</span>
+                    </div>
+                </div>
+
+                <!-- Thông số vật lý - hóa học quan trọng -->
+                <div class="lg:col-span-6 rounded-3xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 hover:border-cyan-400/40 p-6 sm:p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400">
+                                <i data-lucide="gauge" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Thông Số Vật Lý &amp; Hóa Học</h2>
+                                <p class="text-xs font-mono text-slate-400">Kim loại đất hiếm • Cấu trúc lục giác xếp chặt (hcp)</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Số hiệu / Nguyên tử khối</span>
+                                <span class="font-mono font-bold text-rose-300">Z = 68 • ~167,26 u</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono font-bold text-cyan-300">[Xe] 4f¹² 6s²</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Khối lượng riêng</span>
+                                <span class="font-mono font-bold text-pink-300">~9,07 g/cm³</span>
+                            </li>
+                            <li class="flex justify-between py-2 border-b border-slate-800/80">
+                                <span class="text-slate-400">Nhiệt độ nóng chảy / sôi</span>
+                                <span class="font-mono font-bold text-sky-300">~1.529 °C / ~2.868 °C</span>
+                            </li>
+                            <li class="flex justify-between py-2">
+                                <span class="text-slate-400">Tính chất hóa học</span>
+                                <span class="font-semibold text-slate-200 text-right">Kim loại ánh bạc dẻo, dễ gia công; hóa trị chủ đạo +3 (Er³⁺)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
+                        <span>Nhóm: Lanthanide (Chu kỳ 6)</span>
+                        <span class="text-cyan-300">Cửa sổ quang học: ~1550 nm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bộ chuyển đổi so sánh trạng thái Er³⁺ (4f¹¹) và Kim loại Er (4f¹² 6s²) + Đồ thị phổ -->
+            <div class="rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-rose-500/30 p-6 sm:p-8 shadow-er-rose space-y-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-rose-400">Quang phổ lượng tử &amp; vật liệu quang học</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            So Sánh Ion Er³⁺ (4f¹¹) &amp; Kim Loại Er (4f¹² 6s²) + Phổ Hấp Thụ / Phát Xạ
+                        </h3>
+                    </div>
+
+                    <div class="inline-flex rounded-2xl bg-slate-950 p-1.5 border border-slate-800 self-start">
+                        <button type="button" id="btnStateEr3"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-500 text-slate-950 shadow-er-rose transition-all cursor-pointer">
+                            Ion Er³⁺ (4f¹¹ • Quang học 1550 nm)
+                        </button>
+                        <button type="button" id="btnStateErMetal"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer">
+                            Kim loại Er (4f¹² 6s² • Bạc dẻo)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Cột thông tin so sánh trạng thái -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div id="stateBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-300 font-mono text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span id="stateBadgeText">Cấu hình 4f¹¹ • Chuyển dời ⁴I₁₃/₂ → ⁴I₁₅/₂ (~1550 nm)</span>
+                        </div>
+
+                        <h4 id="stateHeading" class="font-display text-xl font-bold text-white">
+                            Ion Erbium(III) — Er³⁺ (4f¹¹)
+                        </h4>
+
+                        <p id="stateDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Khi nguyên tử Erbium mất 3 electron (6s² và một electron 4f), ion <strong class="text-rose-300">Er³⁺ (4f¹¹)</strong> có các mức năng lượng 4f sắc nét, tạo màu hồng đặc trưng và chuyển dời phát xạ quang học quanh <strong class="text-cyan-300">1550 nm</strong> (băng C viễn thông) nơi sợi quang silica có độ suy hao cực thấp.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-xs font-mono">
+                            <div class="text-slate-400">Đặc tính trọng tâm:</div>
+                            <div id="stateHighlight" class="text-rose-300 font-bold text-sm">Phát xạ ~1550 nm • Sắc hồng đặc trưng của Er³⁺</div>
+                            <div id="stateSubNote" class="text-slate-400 font-sans pt-1">
+                                Các electron lớp ngoài 5s² 5p⁶ che chắn phân lớp 4f, giữ cho vạch phổ hẹp và ổn định trong môi trường thủy tinh/sợi quang.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Đồ thị Canvas tương tác: Phổ hấp thụ & đỉnh phát xạ gần 1550 nm -->
+                    <div class="lg:col-span-7 rounded-2xl bg-slate-950 border border-slate-800 p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-bold text-white">PHỔ HẤP THỤ &amp; PHÁT XẠ Er³⁺ (500 nm – 1700 nm)</div>
+                                <div id="specGraphCaption" class="text-[11px] font-mono text-cyan-300 mt-0.5">
+                                    Đỉnh phát xạ 1550 nm nằm tại cửa sổ suy hao thấp nhất của sợi quang silica
+                                </div>
+                            </div>
+                            <button type="button" id="toggleSpecOverlayBtn"
+                                class="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold hover:bg-cyan-500/25 transition-all self-start sm:self-auto cursor-pointer">
+                                Suy hao silica: Đang bật
+                            </button>
+                        </div>
+                        <canvas id="erSpectrumCanvas" class="w-full h-56 sm:h-60 block"></canvas>
+                        <div class="flex flex-wrap justify-between text-[11px] font-mono text-slate-400 pt-1">
+                            <span class="text-rose-300">● ~520–660 nm: Vạch hấp thụ sắc hồng</span>
+                            <span class="text-sky-300">● 980 / 1480 nm: Vùng bơm quang học</span>
+                            <span class="text-cyan-300 font-bold">● ~1550 nm: Đỉnh phát xạ băng C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHÒNG THÍ NGHIỆM KHUẾCH ĐẠI SỢI QUANG PHA ERBIUM (EDFA - 1550 nm) -->
+        <section id="edfa-lab" class="scroll-mt-20">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-rose-950/35 backdrop-blur-xl border border-cyan-500/35 p-6 sm:p-10 shadow-er-laser">
+                <div class="max-w-3xl mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/90 border border-cyan-400/40 text-cyan-300 text-xs font-mono mb-3">
+                        <i data-lucide="radio-tower" class="w-3.5 h-3.5"></i> PHÒNG THÍ NGHIỆM EDFA • ERBIUM-DOPED FIBER AMPLIFIER (1550 nm)
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Mô Phỏng Khuếch Đại Tín Hiệu Quang 1550 nm Trong Sợi Quang Pha Er³⁺
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base mt-2">
+                        Laser bơm (bước sóng <span class="font-mono text-sky-300">980 nm</span> hoặc <span class="font-mono text-cyan-300">1480 nm</span>) đưa các ion <span class="font-mono text-rose-300">Er³⁺</span> lên trạng thái kích thích; khi xung tín hiệu yếu <span class="font-mono text-rose-400">1550 nm</span> đi qua, <strong class="text-white">phát xạ kích thích</strong> nhân bội photon cùng pha, khuếch đại tín hiệu đầu ra trực tiếp trên miền quang học.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Cột thanh trượt điều khiển & chỉ số khuếch đại -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+                        <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 space-y-4">
+                            <!-- Công suất laser bơm (0 - 100%) -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <label for="pumpPowerSlider" class="text-slate-300 font-medium">Công suất laser bơm (980 / 1480 nm)</label>
+                                    <span id="pumpPowerValue" class="font-mono text-cyan-400 font-bold">70%</span>
+                                </div>
+                                <input type="range" id="pumpPowerSlider" min="0" max="100" step="1" value="70"
+                                    class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                            </div>
+
+                            <!-- Mật độ pha tạp Er3+ (0 - 100%) -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <label for="erDopingSlider" class="text-slate-300 font-medium">Mật độ pha tạp Er³⁺</label>
+                                    <span id="erDopingValue" class="font-mono text-rose-400 font-bold">65%</span>
+                                </div>
+                                <input type="range" id="erDopingSlider" min="0" max="100" step="1" value="65"
+                                    class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-rose-400">
+                            </div>
+
+                            <!-- Cường độ tín hiệu vào (10 - 100%) -->
+                            <div>
+                                <div class="flex justify-between text-sm mb-1.5">
+                                    <label for="inputSignalSlider" class="text-slate-300 font-medium">Cường độ tín hiệu vào (1550 nm)</label>
+                                    <span id="inputSignalValue" class="font-mono text-pink-300 font-bold">40%</span>
+                                </div>
+                                <input type="range" id="inputSignalSlider" min="10" max="100" step="1" value="40"
+                                    class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-pink-400">
+                            </div>
+                        </div>
+
+                        <!-- Hệ số khuếch đại (Gain dB) & Công suất đầu ra -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/30">
+                                <div class="text-[11px] font-mono text-slate-400">HỆ SỐ KHUẾCH ĐẠI</div>
+                                <div id="edfaGainDisplay" class="text-2xl font-mono font-extrabold text-cyan-300 mt-1">+22,4 dB</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Gain băng C (1550 nm)</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-950/90 border border-rose-500/30">
+                                <div class="text-[11px] font-mono text-slate-400">CÔNG SUẤT ĐẦU RA</div>
+                                <div id="edfaOutPowerDisplay" class="text-2xl font-mono font-extrabold text-rose-300 mt-1">+12,4 dBm</div>
+                                <div id="edfaLinearityNote" class="text-[11px] text-slate-400 mt-0.5">Tuyến tính ổn định</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột Canvas mô phỏng sợi quang EDFA & Dạng sóng trước/sau khuếch đại -->
+                    <div class="lg:col-span-7 flex flex-col space-y-5">
+                        <!-- Canvas Sợi quang EDFA -->
+                        <div class="relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden min-h-[230px]" id="edfa-fiber-wrapper">
+                            <canvas id="edfaFiberCanvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-2.5 left-3 right-3 flex flex-wrap justify-between items-center gap-2 pointer-events-none bg-slate-950/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-800 text-[11px] font-mono">
+                                <span class="text-sky-300">● Tia bơm (980/1480 nm)</span>
+                                <span class="text-rose-300">● Tín hiệu 1550 nm &amp; phát xạ kích thích</span>
+                            </div>
+                        </div>
+
+                        <!-- Canvas Dạng sóng tín hiệu trước / sau khuếch đại -->
+                        <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                                <span class="font-bold text-white">DẠNG SÓNG TÍN HIỆU TRƯỚC &amp; SAU KHUẾCH ĐẠI (1550 nm)</span>
+                                <div class="flex items-center gap-4">
+                                    <span class="flex items-center gap-1.5 text-slate-400">
+                                        <span class="w-3 h-0.5 bg-sky-400 inline-block"></span> Tín hiệu vào
+                                    </span>
+                                    <span class="flex items-center gap-1.5 text-rose-300">
+                                        <span class="w-3 h-0.5 bg-rose-400 inline-block"></span> Tín hiệu ra (EDFA)
+                                    </span>
+                                </div>
+                            </div>
+                            <canvas id="edfaWaveCanvas" class="w-full h-36 block"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ỨNG DỤNG THỰC TIỄN & BÀI TRẮC NGHIỆM NHANH -->
+        <section id="applications-quiz" class="scroll-mt-20 space-y-16">
+            <!-- 4 Ứng dụng tiêu biểu -->
+            <div class="space-y-8">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-3">
+                        <span class="w-2 h-8 rounded-full bg-gradient-to-b from-rose-400 to-sky-400 shadow-er-rose"></span>
+                        Ứng Dụng Tiêu Biểu Của Erbium
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Từ cáp quang xuyên lục địa, laser y tế chính xác cao đến thủy tinh màu hồng và quang tử lượng tử hiện đại.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-cyan-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Viễn Thông Quang Học Xuyên Lục Địa</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Bộ khuếch đại sợi quang pha Erbium (<span class="font-mono text-cyan-300">EDFA</span>) khuếch đại trực tiếp xung quang <span class="font-mono text-rose-300">1550 nm</span> trên các tuyến cáp biển và mạng trục internet đường dài.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-rose-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-rose-400 mb-5">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Laser Nha Khoa &amp; Thẩm Mỹ Da Liễu</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Laser tinh thể <span class="font-mono text-rose-300">Er:YAG</span> phát bước sóng hồng ngoại trung <span class="font-mono text-cyan-300">~2940 nm</span> được phân tử nước hấp thụ rất mạnh, giúp mài/bóc tách mô cứng nha khoa và tái tạo bề mặt da chính xác với ít truyền nhiệt lan rộng.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-pink-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-400 mb-5">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Thủy Tinh &amp; Gốm Sứ Màu Hồng</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Oxit Erbium (<span class="font-mono text-pink-300">Er₂O₃</span>) tạo sắc hồng dịu trong thủy tinh mỹ nghệ, kính lọc quang học và lớp men gốm sứ trang trí bền màu.
+                        </p>
+                    </div>
+
+                    <div class="group rounded-2xl bg-slate-900/75 backdrop-blur-md border border-slate-800 hover:border-violet-400/60 p-6 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400 mb-5">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Vật Liệu Lượng Tử &amp; Quang Tử</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Ion <span class="font-mono text-violet-300">Er³⁺</span> trong tinh thể nền rắn được nghiên cứu làm bộ nhớ lượng tử và giao diện chuyển đổi photon viễn thông nhờ thời gian kết hợp quang học dài ở nhiệt độ thấp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài trắc nghiệm nhanh 3 câu hỏi về Erbium -->
+            <div class="rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-slate-800 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <span class="text-xs font-mono text-rose-400 uppercase tracking-wider">Trắc nghiệm khoa học</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+                            Kiểm Tra Nhanh Kiến Thức Về Erbium (Er - 68)
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm">
+                            Điểm: <span id="erQuizScore" class="text-rose-400 font-bold">0 / 3</span>
+                        </div>
+                        <button type="button" id="resetErQuizBtn"
+                            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+                            Làm lại
+                        </button>
+                    </div>
+                </div>
+
+                <div id="erQuizContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-6">
+                    <!-- Câu hỏi được tạo và xử lý bằng JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER KHOA HỌC -->
+    <footer class="relative z-10 border-t border-slate-800/90 bg-slate-950 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-mono">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-rose-500 to-cyan-400 animate-pulse"></span>
+                <span>ERBIUM (Z = 68 • ¹⁶⁶Er) • SỢI QUANG EDFA 1550 nm &amp; QUANG PHỔ LƯỢNG TỬ</span>
+            </div>
+            <div class="text-slate-500 text-center sm:text-right">
+                Nguyên tử khối: ~167,26 u • Cấu hình: [Xe] 4f¹² 6s² • Khám phá: 1843
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT TƯƠNG TÁC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // =========================================================================
+            // 1. CHUYỂN ĐỔI CHẾ ĐỘ TRÊN THẺ NGUYÊN TỐ Er-68 (Ion Er³⁺ vs Kim loại Er)
+            // =========================================================================
+            const erPeriodicCard = document.getElementById('erPeriodicCard');
+            const cardAtomicNumber = document.getElementById('cardAtomicNumber');
+            const cardModeBadge = document.getElementById('cardModeBadge');
+            const cardSymbol = document.getElementById('cardSymbol');
+            const cardModeSubtitle = document.getElementById('cardModeSubtitle');
+            const cardModeMeta = document.getElementById('cardModeMeta');
+            let isEr3IonMode = true;
+
+            function toggleErCardMode() {
+                isEr3IonMode = !isEr3IonMode;
+                if (isEr3IonMode) {
+                    erPeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-rose-400/65 shadow-er-rose transition-all duration-500 hover:scale-[1.02]';
+                    cardAtomicNumber.className = 'font-mono text-4xl font-extrabold text-rose-400 transition-colors';
+                    cardModeBadge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 font-mono text-xs border border-rose-400/40 transition-all';
+                    cardModeBadge.textContent = 'Ion Er³⁺ • Hồng & 1550 nm';
+                    cardSymbol.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-rose-200 to-rose-500 drop-shadow-[0_0_20px_rgba(244,63,94,0.65)] transition-all duration-500';
+                    cardModeSubtitle.className = 'text-xs font-mono text-rose-300 mt-1.5';
+                    cardModeSubtitle.textContent = 'Sắc hồng muối Er³⁺ • Phát xạ ~1550 nm';
+                    cardModeMeta.className = 'text-cyan-300 font-bold text-sm';
+                    cardModeMeta.textContent = '4f¹¹ • EDFA';
+                } else {
+                    erPeriodicCard.className = 'relative cursor-pointer select-none w-72 sm:w-80 p-6 rounded-3xl bg-slate-900/85 backdrop-blur-xl border-2 border-cyan-400/65 shadow-er-laser transition-all duration-500 hover:scale-[1.02]';
+                    cardAtomicNumber.className = 'font-mono text-4xl font-extrabold text-cyan-400 transition-colors';
+                    cardModeBadge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 font-mono text-xs border border-cyan-400/40 transition-all';
+                    cardModeBadge.textContent = 'Kim loại Er • Bạc dẻo & Sợi quang';
+                    cardSymbol.className = 'font-display text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-slate-200 to-cyan-400 drop-shadow-[0_0_20px_rgba(6,182,212,0.55)] transition-all duration-500';
+                    cardModeSubtitle.className = 'text-xs font-mono text-cyan-300 mt-1.5';
+                    cardModeSubtitle.textContent = 'Kim loại bạc dẻo (~9,07 g/cm³) • Hạt nhân sợi quang';
+                    cardModeMeta.className = 'text-rose-300 font-bold text-sm';
+                    cardModeMeta.textContent = '[Xe] 4f¹² 6s²';
+                }
+            }
+
+            erPeriodicCard.addEventListener('click', toggleErCardMode);
+            erPeriodicCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleErCardMode();
+                }
+            });
+
+
+            // =========================================================================
+            // 2. MÔ HÌNH NGUYÊN TỬ ERBIUM-166 (68p + 98n, 6 LỚP VỎ 2, 8, 18, 30, 8, 2)
+            // =========================================================================
+            const atomCanvas = document.getElementById('erAtomCanvas');
+            const aCtx = atomCanvas.getContext('2d');
+            const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+            const erPlayPauseBtn = document.getElementById('erPlayPauseBtn');
+            const erPlayPauseIcon = document.getElementById('erPlayPauseIcon');
+            const erPlayPauseText = document.getElementById('erPlayPauseText');
+            const erSpeedSlider = document.getElementById('erSpeedSlider');
+            const erSpeedValue = document.getElementById('erSpeedValue');
+            const toggleErOrbitsBtn = document.getElementById('toggleErOrbitsBtn');
+            const toggleErOrbitsKnob = document.getElementById('toggleErOrbitsKnob');
+            const toggleErPhotonBtn = document.getElementById('toggleErPhotonBtn');
+            const toggleErPhotonKnob = document.getElementById('toggleErPhotonKnob');
+            const toggleEr3DBtn = document.getElementById('toggleEr3DBtn');
+            const erPhotonHud = document.getElementById('erPhotonHud');
+
+            let erAtomPlaying = true;
+            let erSpeed = 1.0;
+            let showErOrbits = true;
+            let showErPhotons = true;
+            let erIs3D = true;
+            let lastErAtomTs = 0;
+            let erSimTime = 0;
+
+            // Phân bố electron Erbium (Z = 68): [2, 8, 18, 30, 8, 2] = 68
+            const erShells = [
+                { name: 'K', count: 2,  radiusRatio: 0.16, speed: 2.35, tiltY: 0.44, angle: 0.20 },
+                { name: 'L', count: 8,  radiusRatio: 0.28, speed: 1.85, tiltY: 0.44, angle: -0.34 },
+                { name: 'M', count: 18, radiusRatio: 0.42, speed: 1.40, tiltY: 0.44, angle: 0.46 },
+                { name: 'N', count: 30, radiusRatio: 0.58, speed: 1.05, tiltY: 0.44, angle: -0.16 }, // Chứa phân lớp 4f12 (12 e-)
+                { name: 'O', count: 8,  radiusRatio: 0.74, speed: 0.82, tiltY: 0.44, angle: 0.30 },
+                { name: 'P', count: 2,  radiusRatio: 0.89, speed: 0.62, tiltY: 0.44, angle: -0.44 }
+            ];
+
+            // Hạt nhân Er-166: 68 proton + 98 neutron = 166 nucleon
+            const erNucleons = [];
+            const totalErNucleons = 166;
+            for (let i = 0; i < totalErNucleons; i++) {
+                const phi = Math.acos(1 - 2 * (i + 0.5) / totalErNucleons);
+                const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+                const rLayer = Math.cbrt((i + 1) / totalErNucleons);
+                erNucleons.push({
+                    x: Math.sin(phi) * Math.cos(theta) * rLayer,
+                    y: Math.sin(phi) * Math.sin(theta) * rLayer,
+                    z: Math.cos(phi) * rLayer,
+                    isProton: i < 68,
+                    phase: i * 0.65
+                });
+            }
+            for (let i = erNucleons.length - 1; i > 0; i--) {
+                const j = (i * 71 + 19) % (i + 1);
+                const tmp = erNucleons[i].isProton;
+                erNucleons[i].isProton = erNucleons[j].isProton;
+                erNucleons[j].isProton = tmp;
+            }
+
+            const photonPulses = [];
+
+            function resizeErAtomCanvas() {
+                const rect = atomWrapper.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                atomCanvas.width = rect.width * dpr;
+                atomCanvas.height = rect.height * dpr;
+                aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeErAtomCanvas);
+            resizeErAtomCanvas();
+
+            erPlayPauseBtn.addEventListener('click', () => {
+                erAtomPlaying = !erAtomPlaying;
+                erPlayPauseIcon.setAttribute('data-lucide', erAtomPlaying ? 'pause' : 'play');
+                erPlayPauseText.textContent = erAtomPlaying ? 'Tạm dừng' : 'Tiếp tục';
+                if (window.lucide) window.lucide.createIcons();
+            });
+
+            erSpeedSlider.addEventListener('input', (e) => {
+                erSpeed = parseFloat(e.target.value);
+                erSpeedValue.textContent = erSpeed.toFixed(1) + 'x';
+            });
+
+            toggleErOrbitsBtn.addEventListener('click', () => {
+                showErOrbits = !showErOrbits;
+                toggleErOrbitsBtn.setAttribute('aria-pressed', showErOrbits);
+                toggleErOrbitsBtn.classList.toggle('bg-cyan-400', showErOrbits);
+                toggleErOrbitsBtn.classList.toggle('bg-slate-700', !showErOrbits);
+                toggleErOrbitsKnob.classList.toggle('translate-x-5', showErOrbits);
+                toggleErOrbitsKnob.classList.toggle('translate-x-0', !showErOrbits);
+            });
+
+            toggleErPhotonBtn.addEventListener('click', () => {
+                showErPhotons = !showErPhotons;
+                toggleErPhotonBtn.setAttribute('aria-pressed', showErPhotons);
+                toggleErPhotonBtn.classList.toggle('bg-rose-500', showErPhotons);
+                toggleErPhotonBtn.classList.toggle('bg-slate-700', !showErPhotons);
+                toggleErPhotonKnob.classList.toggle('translate-x-5', showErPhotons);
+                toggleErPhotonKnob.classList.toggle('translate-x-0', !showErPhotons);
+                erPhotonHud.textContent = showErPhotons
+                    ? 'KÍCH THÍCH & PHÁT XẠ PHOTON: ĐANG BẬT'
+                    : 'KÍCH THÍCH & PHÁT XẠ PHOTON: ĐÃ TẮT';
+                erPhotonHud.className = showErPhotons ? 'text-cyan-400' : 'text-slate-500';
+            });
+
+            toggleEr3DBtn.addEventListener('click', () => {
+                erIs3D = !erIs3D;
+                toggleEr3DBtn.textContent = erIs3D ? 'Góc nhìn: 3D' : 'Góc nhìn: 2D';
+            });
+
+            function renderErAtom(timestamp) {
+                if (!lastErAtomTs) lastErAtomTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastErAtomTs) / 1000);
+                lastErAtomTs = timestamp;
+                if (erAtomPlaying) {
+                    erSimTime += dt * erSpeed;
+                }
+
+                const dpr = window.devicePixelRatio || 1;
+                const width = atomCanvas.width / dpr;
+                const height = atomCanvas.height / dpr;
+                const cx = width / 2;
+                const cy = height / 2;
+                const maxR = Math.min(width, height) * 0.46;
+
+                aCtx.clearRect(0, 0, width, height);
+
+                // Hào quang kích thích & xung photon phát xạ từ phân lớp 4f12
+                if (showErPhotons) {
+                    const pulse = 0.86 + 0.14 * Math.sin(timestamp * 0.003);
+                    const aura = aCtx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 0.96);
+                    aura.addColorStop(0, `rgba(244, 63, 94, ${0.20 * pulse})`);
+                    aura.addColorStop(0.55, `rgba(6, 182, 212, ${0.11 * pulse})`);
+                    aura.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                    aCtx.fillStyle = aura;
+                    aCtx.fillRect(0, 0, width, height);
+
+                    if (erAtomPlaying && Math.random() < 0.09 * Math.min(2, erSpeed)) {
+                        const ang = Math.random() * Math.PI * 2;
+                        const isIR = Math.random() > 0.35;
+                        photonPulses.push({
+                            x: cx + Math.cos(ang) * maxR * 0.56,
+                            y: cy + Math.sin(ang) * maxR * 0.56 * (erIs3D ? 0.46 : 1),
+                            vx: Math.cos(ang) * 135,
+                            vy: Math.sin(ang) * 135,
+                            angle: ang,
+                            life: 1.0,
+                            phase: 0,
+                            isIR
+                        });
+                    }
+                }
+
+                // Cập nhật & vẽ các xung photon
+                for (let i = photonPulses.length - 1; i >= 0; i--) {
+                    const p = photonPulses[i];
+                    if (erAtomPlaying) {
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        p.life -= dt * 0.92;
+                        p.phase += dt * 24;
+                    }
+                    if (p.life <= 0) {
+                        photonPulses.splice(i, 1);
+                        continue;
+                    }
+
+                    aCtx.save();
+                    aCtx.translate(p.x, p.y);
+                    aCtx.rotate(p.angle);
+                    aCtx.beginPath();
+                    for (let wx = -12; wx <= 12; wx += 2) {
+                        const wy = Math.sin(wx * 0.45 - p.phase) * 3.5;
+                        if (wx === -12) aCtx.moveTo(wx, wy);
+                        else aCtx.lineTo(wx, wy);
+                    }
+                    aCtx.strokeStyle = p.isIR
+                        ? `rgba(251, 113, 133, ${p.life})`
+                        : `rgba(34, 211, 238, ${p.life})`;
+                    aCtx.lineWidth = 2;
+                    aCtx.shadowBlur = 10;
+                    aCtx.shadowColor = p.isIR ? '#f43f5e' : '#22d3ee';
+                    aCtx.stroke();
+                    aCtx.restore();
+                }
+
+                const drawQueue = [];
+
+                erShells.forEach((shell, sIdx) => {
+                    const r = maxR * shell.radiusRatio;
+                    const tiltY = erIs3D ? shell.tiltY : 1.0;
+                    const rot = erIs3D ? shell.angle : 0;
+
+                    if (showErOrbits) {
+                        aCtx.save();
+                        aCtx.translate(cx, cy);
+                        aCtx.rotate(rot);
+                        aCtx.scale(1, tiltY);
+                        aCtx.beginPath();
+                        aCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        aCtx.strokeStyle = sIdx === 3
+                            ? 'rgba(244, 63, 94, 0.38)'
+                            : 'rgba(148, 163, 184, 0.16)';
+                        aCtx.lineWidth = sIdx === 3 ? 1.5 : 1;
+                        aCtx.stroke();
+                        aCtx.restore();
+                    }
+
+                    const dir = sIdx % 2 === 0 ? 1 : -1;
+                    for (let e = 0; e < shell.count; e++) {
+                        const baseAngle = (e / shell.count) * Math.PI * 2;
+                        const theta = baseAngle + erSimTime * shell.speed * dir;
+
+                        const lx = Math.cos(theta) * r;
+                        const ly = Math.sin(theta) * r * tiltY;
+                        const rx = lx * Math.cos(rot) - ly * Math.sin(rot);
+                        const ry = lx * Math.sin(rot) + ly * Math.cos(rot);
+                        const zDepth = erIs3D ? Math.sin(theta) * r : 4;
+
+                        // Làm nổi bật 12 electron thuộc phân lớp 4f trên lớp N
+                        const is4f12 = sIdx === 3 && e < 12;
+
+                        drawQueue.push({
+                            type: 'electron',
+                            x: cx + rx,
+                            y: cy + ry,
+                            z: zDepth,
+                            is4f12
+                        });
+                    }
+                });
+
+                // Hạt nhân Er-166 rung động nhẹ tại tâm
+                const vibAmp = erAtomPlaying ? 1.15 : 0;
+                const nVibX = Math.sin(timestamp * 0.025) * vibAmp;
+                const nVibY = Math.cos(timestamp * 0.030) * vibAmp;
+                drawQueue.push({
+                    type: 'nucleus',
+                    x: cx + nVibX,
+                    y: cy + nVibY,
+                    z: 0,
+                    radius: Math.max(16, maxR * 0.095)
+                });
+
+                drawQueue.sort((a, b) => a.z - b.z);
+
+                drawQueue.forEach(item => {
+                    if (item.type === 'nucleus') {
+                        const nGlow = aCtx.createRadialGradient(item.x, item.y, 2, item.x, item.y, item.radius * 2.2);
+                        nGlow.addColorStop(0, 'rgba(244, 63, 94, 0.55)');
+                        nGlow.addColorStop(0.55, 'rgba(6, 182, 212, 0.22)');
+                        nGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+                        aCtx.fillStyle = nGlow;
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, item.radius * 2.2, 0, Math.PI * 2);
+                        aCtx.fill();
+
+                        const rotNuc = erSimTime * 0.52;
+                        const sortedNuc = erNucleons.map(n => {
+                            const nx = n.x * Math.cos(rotNuc) - n.z * Math.sin(rotNuc);
+                            const nz = n.x * Math.sin(rotNuc) + n.z * Math.cos(rotNuc);
+                            return { ...n, rx: nx, rz: nz };
+                        }).sort((a, b) => a.rz - b.rz);
+
+                        sortedNuc.forEach(n => {
+                            const jx = Math.sin(timestamp * 0.02 + n.phase) * (vibAmp * 0.45);
+                            const jy = Math.cos(timestamp * 0.023 + n.phase) * (vibAmp * 0.45);
+                            const px = item.x + n.rx * item.radius + jx;
+                            const py = item.y + n.y * item.radius + jy;
+                            const pSize = Math.max(2.1, item.radius * 0.21);
+
+                            aCtx.beginPath();
+                            aCtx.arc(px, py, pSize, 0, Math.PI * 2);
+                            if (n.isProton) {
+                                aCtx.fillStyle = n.rz > 0 ? '#fb7185' : '#be123c';
+                            } else {
+                                aCtx.fillStyle = n.rz > 0 ? '#e2e8f0' : '#64748b';
+                            }
+                            aCtx.fill();
+                        });
+                    } else {
+                        const scale = erIs3D ? (1 + (item.z / maxR) * 0.22) : 1;
+                        const eRad = Math.max(2.2, (item.is4f12 && showErPhotons ? 3.7 : 2.9) * scale);
+
+                        if (item.is4f12 && showErPhotons) {
+                            aCtx.shadowBlur = 12;
+                            aCtx.shadowColor = '#f43f5e';
+                            aCtx.fillStyle = '#fecdd3';
+                        } else {
+                            aCtx.shadowBlur = 6;
+                            aCtx.shadowColor = '#22d3ee';
+                            aCtx.fillStyle = '#67e8f9';
+                        }
+
+                        aCtx.beginPath();
+                        aCtx.arc(item.x, item.y, eRad, 0, Math.PI * 2);
+                        aCtx.fill();
+                        aCtx.shadowBlur = 0;
+                    }
+                });
+
+                requestAnimationFrame(renderErAtom);
+            }
+            requestAnimationFrame(renderErAtom);
+
+
+            // =========================================================================
+            // 3. SO SÁNH Er³⁺ (4f¹¹) & KIM LOẠI Er (4f¹² 6s²) + ĐỒ THỊ PHỔ (500–1700 nm)
+            // =========================================================================
+            const btnStateEr3 = document.getElementById('btnStateEr3');
+            const btnStateErMetal = document.getElementById('btnStateErMetal');
+            const stateBadgeText = document.getElementById('stateBadgeText');
+            const stateHeading = document.getElementById('stateHeading');
+            const stateDesc = document.getElementById('stateDesc');
+            const stateHighlight = document.getElementById('stateHighlight');
+            const stateSubNote = document.getElementById('stateSubNote');
+            const specGraphCaption = document.getElementById('specGraphCaption');
+            const toggleSpecOverlayBtn = document.getElementById('toggleSpecOverlayBtn');
+            const spectrumCanvas = document.getElementById('erSpectrumCanvas');
+            const sCtx = spectrumCanvas.getContext('2d');
+
+            let activeErState = 'Er3'; // 'Er3' or 'Metal'
+            let showSilicaLoss = true;
+
+            function drawErSpectrumChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = spectrumCanvas.getBoundingClientRect();
+                const width = rect.width || spectrumCanvas.parentElement.clientWidth - 32;
+                const height = rect.height || 230;
+                spectrumCanvas.width = width * dpr;
+                spectrumCanvas.height = height * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                sCtx.clearRect(0, 0, width, height);
+
+                const padL = 38;
+                const padR = 16;
+                const padT = 18;
+                const padB = 28;
+                const plotW = Math.max(40, width - padL - padR);
+                const plotH = Math.max(40, height - padT - padB);
+
+                // Trục bước sóng 500 nm -> 1700 nm
+                const minWl = 500;
+                const maxWl = 1700;
+                const spanWl = maxWl - minWl;
+
+                cTicks = [525, 650, 980, 1480, 1550, 1680];
+                sCtx.font = '10px "JetBrains Mono", monospace';
+                sCtx.textAlign = 'center';
+                cTicks.forEach(wl => {
+                    const x = padL + ((wl - minWl) / spanWl) * plotW;
+                    sCtx.fillStyle = wl === 1550 ? '#22d3ee' : '#94a3b8';
+                    sCtx.fillText(`${wl}`, x, padT + plotH + 17);
+
+                    sCtx.beginPath();
+                    sCtx.moveTo(x, padT);
+                    sCtx.lineTo(x, padT + plotH);
+                    sCtx.strokeStyle = wl === 1550 ? 'rgba(34, 211, 238, 0.28)' : 'rgba(71, 85, 105, 0.25)';
+                    sCtx.stroke();
+                });
+
+                // Đường cong suy hao sợi quang silica (đáy trũng quanh ~1550 nm)
+                if (showSilicaLoss) {
+                    sCtx.beginPath();
+                    for (let i = 0; i <= 80; i++) {
+                        const wl = minWl + (i / 80) * spanWl;
+                        // Suy hao cao ở bước sóng ngắn, giảm sâu ở vùng 1550 nm, tăng lại ở hồng ngoại xa
+                        const lossNorm = Math.min(0.95, 0.14 + Math.pow((wl - 1550) / 820, 2) * 0.72 + (wl > 1620 ? (wl - 1620) * 0.002 : 0));
+                        const x = padL + ((wl - minWl) / spanWl) * plotW;
+                        const y = padT + plotH * (1 - lossNorm);
+                        if (i === 0) sCtx.moveTo(x, y);
+                        else sCtx.lineTo(x, y);
+                    }
+                    sCtx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+                    sCtx.setLineDash([4, 4]);
+                    sCtx.lineWidth = 1.4;
+                    sCtx.stroke();
+                    sCtx.setLineDash([]);
+                }
+
+                // Đường phổ hấp thụ (hồng Er³⁺) và đỉnh phát xạ (~1550 nm)
+                function spectralIntensity(wl) {
+                    const absGreenPink = 0.55 * Math.exp(-Math.pow((wl - 522) / 14, 2)) + 0.62 * Math.exp(-Math.pow((wl - 654) / 18, 2));
+                    const absPump980 = 0.72 * Math.exp(-Math.pow((wl - 980) / 26, 2));
+                    const absPump1480 = 0.48 * Math.exp(-Math.pow((wl - 1480) / 30, 2));
+                    const emit1550 = 0.96 * Math.exp(-Math.pow((wl - 1550) / 22, 2));
+
+                    if (activeErState === 'Er3') {
+                        return Math.min(1, 0.04 + absGreenPink * 0.65 + absPump980 * 0.55 + absPump1480 * 0.45 + emit1550);
+                    } else {
+                        // Kim loại Er có phổ liên tục/rộng hơn, thiếu vạch phát xạ sắc nét 1550 nm của ion Er3+ trong ma trận quang học
+                        return Math.min(1, 0.16 + 0.24 * Math.exp(-Math.pow((wl - 850) / 420, 2)));
+                    }
+                }
+
+                sCtx.beginPath();
+                sCtx.moveTo(padL, padT + plotH);
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - spectralIntensity(wl));
+                    sCtx.lineTo(padL + px, y);
+                }
+                sCtx.lineTo(padL + plotW, padT + plotH);
+                sCtx.closePath();
+
+                sCtx.fillStyle = activeErState === 'Er3'
+                    ? 'rgba(244, 63, 94, 0.22)'
+                    : 'rgba(56, 189, 248, 0.14)';
+                sCtx.fill();
+
+                sCtx.beginPath();
+                for (let px = 0; px <= plotW; px++) {
+                    const wl = minWl + (px / plotW) * spanWl;
+                    const y = padT + plotH * (1 - spectralIntensity(wl));
+                    if (px === 0) sCtx.moveTo(padL + px, y);
+                    else sCtx.lineTo(padL + px, y);
+                }
+                sCtx.strokeStyle = activeErState === 'Er3' ? '#fb7185' : '#38bdf8';
+                sCtx.lineWidth = 2.4;
+                sCtx.stroke();
+
+                // Đánh dấu đỉnh phát xạ ~1550 nm khi ở chế độ Er3+
+                if (activeErState === 'Er3') {
+                    const peakX = padL + ((1550 - minWl) / spanWl) * plotW;
+                    const peakY = padT + plotH * (1 - spectralIntensity(1550));
+                    sCtx.beginPath();
+                    sCtx.arc(peakX, peakY, 4.5, 0, Math.PI * 2);
+                    sCtx.fillStyle = '#22d3ee';
+                    sCtx.fill();
+
+                    sCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    sCtx.fillStyle = '#22d3ee';
+                    sCtx.textAlign = 'right';
+                    sCtx.fillText('1550 nm (Phát xạ EDFA)', Math.min(peakX + 6, width - 12), Math.max(peakY - 8, padT + 10));
+                }
+            }
+
+            btnStateEr3.addEventListener('click', () => {
+                activeErState = 'Er3';
+                btnStateEr3.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-rose-500 text-slate-950 shadow-er-rose transition-all cursor-pointer';
+                btnStateErMetal.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-cyan-300 hover:text-white transition-all cursor-pointer';
+
+                stateBadgeText.textContent = 'Cấu hình 4f¹¹ • Chuyển dời ⁴I₁₃/₂ → ⁴I₁₅/₂ (~1550 nm)';
+                stateHeading.textContent = 'Ion Erbium(III) — Er³⁺ (4f¹¹)';
+                stateDesc.innerHTML = 'Khi nguyên tử Erbium mất 3 electron (6s² và một electron 4f), ion <strong class="text-rose-300">Er³⁺ (4f¹¹)</strong> có các mức năng lượng 4f sắc nét, tạo màu hồng đặc trưng và chuyển dời phát xạ quang học quanh <strong class="text-cyan-300">1550 nm</strong> (băng C viễn thông) nơi sợi quang silica có độ suy hao cực thấp.';
+                stateHighlight.className = 'text-rose-300 font-bold text-sm';
+                stateHighlight.textContent = 'Phát xạ ~1550 nm • Sắc hồng đặc trưng của Er³⁺';
+                stateSubNote.textContent = 'Các electron lớp ngoài 5s² 5p⁶ che chắn phân lớp 4f, giữ cho vạch phổ hẹp và ổn định trong môi trường thủy tinh/sợi quang.';
+                specGraphCaption.textContent = 'Đỉnh phát xạ 1550 nm nằm tại cửa sổ suy hao thấp nhất của sợi quang silica';
+                drawErSpectrumChart();
+            });
+
+            btnStateErMetal.addEventListener('click', () => {
+                activeErState = 'Metal';
+                btnStateErMetal.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold bg-cyan-400 text-slate-950 shadow-er-laser transition-all cursor-pointer';
+                btnStateEr3.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold text-rose-300 hover:text-white transition-all cursor-pointer';
+
+                stateBadgeText.textContent = 'Cấu hình [Xe] 4f¹² 6s² • Kim loại đất hiếm ánh bạc dẻo';
+                stateHeading.textContent = 'Kim Loại Erbium — Er (4f¹² 6s²)';
+                stateDesc.innerHTML = 'Ở trạng thái nguyên tố tự do, Erbium là kim loại ánh bạc có tính dẻo tốt, dễ rèn cán và gia công cơ khí hơn nhiều lanthanide khác, đồng thời là nguồn nguyên liệu tinh khiết để pha tạp sợi quang và chế tạo hợp kim/tinh thể laser.';
+                stateHighlight.className = 'text-cyan-300 font-bold text-sm';
+                stateHighlight.textContent = 'Khối lượng riêng ~9,07 g/cm³ • Nóng chảy ~1.529 °C';
+                stateSubNote.textContent = 'Trong sợi quang EDFA, Erbium được đưa vào lõi thủy tinh dưới dạng ion Er³⁺ phân tán đồng đều.';
+                specGraphCaption.textContent = 'Kim loại Er dùng làm tiền chất chế tạo vật liệu/sợi quang pha tạp ion Er³⁺';
+                drawErSpectrumChart();
+            });
+
+            toggleSpecOverlayBtn.addEventListener('click', () => {
+                showSilicaLoss = !showSilicaLoss;
+                toggleSpecOverlayBtn.textContent = showSilicaLoss ? 'Suy hao silica: Đang bật' : 'Suy hao silica: Đang tắt';
+                drawErSpectrumChart();
+            });
+
+            window.addEventListener('resize', drawErSpectrumChart);
+            drawErSpectrumChart();
+
+
+            // =========================================================================
+            // 4. PHÒNG THÍ NGHIỆM KHUẾCH ĐẠI SỢI QUANG PHA ERBIUM (EDFA - 1550 nm)
+            // =========================================================================
+            const pumpPowerSlider = document.getElementById('pumpPowerSlider');
+            const pumpPowerValue = document.getElementById('pumpPowerValue');
+            const erDopingSlider = document.getElementById('erDopingSlider');
+            const erDopingValue = document.getElementById('erDopingValue');
+            const inputSignalSlider = document.getElementById('inputSignalSlider');
+            const inputSignalValue = document.getElementById('inputSignalValue');
+
+            const edfaGainDisplay = document.getElementById('edfaGainDisplay');
+            const edfaOutPowerDisplay = document.getElementById('edfaOutPowerDisplay');
+            const edfaLinearityNote = document.getElementById('edfaLinearityNote');
+
+            const edfaFiberCanvas = document.getElementById('edfaFiberCanvas');
+            const fCtx = edfaFiberCanvas.getContext('2d');
+            const edfaFiberWrapper = document.getElementById('edfa-fiber-wrapper');
+
+            const edfaWaveCanvas = document.getElementById('edfaWaveCanvas');
+            const wCtx = edfaWaveCanvas.getContext('2d');
+
+            let pumpPct = 70;
+            let dopingPct = 65;
+            let inputSigPct = 40;
+
+            // Tính hệ số khuếch đại tương đối (dB) và công suất đầu ra (dBm)
+            function computeEdfaMetrics() {
+                const p = pumpPct / 100;
+                const d = dopingPct / 100;
+                const sIn = inputSigPct / 100;
+
+                // Nghịch đảo mật độ phụ thuộc vào bơm và mật độ pha tạp
+                const inversion = Math.min(1, p * (0.45 + 0.65 * d));
+                // Bão hòa độ lợi nhẹ khi tín hiệu vào rất lớn
+                const saturation = 1 / (1 + 0.55 * sIn);
+                const gainDb = Math.max(-2.5, (inversion * 30 * d * 1.15 - (1 - p) * 2.0) * saturation);
+
+                // Công suất vào quy đổi tương đối (-25 dBm đến -5 dBm)
+                const pinDbm = -25 + sIn * 20;
+                const poutDbm = pinDbm + gainDb;
+
+                return { gainDb, poutDbm, inversion };
+            }
+
+            function updateEdfaReadouts() {
+                pumpPowerValue.textContent = `${pumpPct}%`;
+                erDopingValue.textContent = `${dopingPct}%`;
+                inputSignalValue.textContent = `${inputSigPct}%`;
+
+                const { gainDb, poutDbm } = computeEdfaMetrics();
+                const sign = gainDb >= 0 ? '+' : '';
+                edfaGainDisplay.textContent = `${sign}${gainDb.toFixed(1).replace('.', ',')} dB`;
+                edfaOutPowerDisplay.textContent = `${poutDbm >= 0 ? '+' : ''}${poutDbm.toFixed(1).replace('.', ',')} dBm`;
+
+                if (pumpPct < 15) {
+                    edfaLinearityNote.textContent = 'Bơm yếu • Suy hao chiếm ưu thế';
+                    edfaLinearityNote.className = 'text-[11px] text-rose-400 mt-0.5';
+                } else if (inputSigPct > 80) {
+                    edfaLinearityNote.textContent = 'Gần vùng bão hòa độ lợi';
+                    edfaLinearityNote.className = 'text-[11px] text-amber-300 mt-0.5';
+                } else {
+                    edfaLinearityNote.textContent = 'Khuếch đại 1550 nm ổn định';
+                    edfaLinearityNote.className = 'text-[11px] text-cyan-300 mt-0.5';
+                }
+            }
+
+            pumpPowerSlider.addEventListener('input', (e) => {
+                pumpPct = parseInt(e.target.value, 10);
+                updateEdfaReadouts();
+            });
+            erDopingSlider.addEventListener('input', (e) => {
+                erDopingPct = parseInt(e.target.value, 10);
+                dopingPct = erDopingPct;
+                updateEdfaReadouts();
+            });
+            inputSignalSlider.addEventListener('input', (e) => {
+                inputSigPct = parseInt(e.target.value, 10);
+                updateEdfaReadouts();
+            });
+
+            // Các ion Er³⁺ phân bố dọc theo lõi sợi quang
+            const erIonNodes = [];
+            for (let i = 0; i < 16; i++) {
+                erIonNodes.push({
+                    u: (i + 0.5) / 16,
+                    v: Math.sin(i * 2.1) * 0.55,
+                    flash: 0
+                });
+            }
+
+            // Các hạt photon tín hiệu 1550 nm di chuyển từ trái sang phải
+            const signalPhotons = [];
+            for (let i = 0; i < 10; i++) {
+                signalPhotons.push({
+                    xRatio: i / 10,
+                    yOffset: Math.sin(i * 1.7) * 0.45,
+                    ampScale: 1
+                });
+            }
+
+            function resizeEdfaCanvases() {
+                const dpr = window.devicePixelRatio || 1;
+                const fRect = edfaFiberWrapper.getBoundingClientRect();
+                edfaFiberCanvas.width = fRect.width * dpr;
+                edfaFiberCanvas.height = fRect.height * dpr;
+                fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const wRect = edfaWaveCanvas.getBoundingClientRect();
+                const wW = wRect.width || edfaWaveCanvas.parentElement.clientWidth - 32;
+                const wH = wRect.height || 144;
+                edfaWaveCanvas.width = wW * dpr;
+                edfaWaveCanvas.height = wH * dpr;
+                wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', resizeEdfaCanvases);
+            resizeEdfaCanvases();
+
+            let lastEdfaTs = 0;
+            function renderEdfaLab(timestamp) {
+                if (!lastEdfaTs) lastEdfaTs = timestamp;
+                const dt = Math.min(0.05, (timestamp - lastEdfaTs) / 1000);
+                lastEdfaTs = timestamp;
+
+                const dpr = window.devicePixelRatio || 1;
+                const fWidth = edfaFiberCanvas.width / dpr;
+                const fHeight = edfaFiberCanvas.height / dpr;
+
+                if (fWidth > 0 && fHeight > 0) {
+                    fCtx.clearRect(0, 0, fWidth, fHeight);
+
+                    const { gainDb, inversion } = computeEdfaMetrics();
+                    const gainFactor = Math.max(0.2, Math.min(2.6, 0.55 + (gainDb + 2) / 16));
+
+                    const cy = fHeight * 0.52;
+                    const fiberX = Math.max(24, fWidth * 0.08);
+                    const fiberW = Math.max(120, fWidth * 0.84);
+                    const coreH = 44;
+                    const claddingH = 74;
+
+                    // Lớp vỏ sợi quang (Cladding)
+                    fCtx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+                    fCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+                    fCtx.lineWidth = 1.5;
+                    fCtx.beginPath();
+                    fCtx.roundRect(fiberX, cy - claddingH / 2, fiberW, claddingH, 16);
+                    fCtx.fill();
+                    fCtx.stroke();
+
+                    // Lõi sợi quang pha tạp Er³⁺
+                    const coreGrad = fCtx.createLinearGradient(fiberX, 0, fiberX + fiberW, 0);
+                    coreGrad.addColorStop(0, 'rgba(244, 63, 94, 0.14)');
+                    coreGrad.addColorStop(0.5, `rgba(244, 63, 94, ${0.14 + inversion * 0.22})`);
+                    coreGrad.addColorStop(1, `rgba(34, 211, 238, ${0.14 + inversion * 0.22})`);
+                    fCtx.fillStyle = coreGrad;
+                    fCtx.beginPath();
+                    fCtx.roundRect(fiberX + 8, cy - coreH / 2, fiberW - 16, coreH, 10);
+                    fCtx.fill();
+
+                    // Nhãn đầu vào / bơm / đầu ra
+                    fCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                    fCtx.textAlign = 'left';
+                    fCtx.fillStyle = '#fb7185';
+                    fCtx.fillText('IN: 1550 nm', fiberX, cy - claddingH / 2 - 8);
+                    fCtx.fillStyle = '#38bdf8';
+                    fCtx.fillText(`BƠM: ${pumpPct}%`, fiberX + fiberW * 0.25, cy - claddingH / 2 - 8);
+
+                    fCtx.textAlign = 'right';
+                    fCtx.fillStyle = '#22d3ee';
+                    fCtx.fillText('OUT (KHUẾCH ĐẠI)', fiberX + fiberW, cy - claddingH / 2 - 8);
+
+                    // Vẽ các ion Er³⁺ trong lõi sợi quang
+                    const visibleIons = Math.max(3, Math.round((dopingPct / 100) * erIonNodes.length));
+                    for (let i = 0; i < visibleIons; i++) {
+                        const ion = erIonNodes[i];
+                        const ix = fiberX + 22 + ion.u * (fiberW - 44);
+                        const iy = cy + ion.v * (coreH * 0.34);
+
+                        if (ion.flash > 0) ion.flash = Math.max(0, ion.flash - dt * 3.2);
+
+                        const excited = Math.random() < inversion * 0.04;
+                        if (excited) ion.flash = 1;
+
+                        fCtx.beginPath();
+                        fCtx.arc(ix, iy, 4.2 + ion.flash * 2.2, 0, Math.PI * 2);
+                        fCtx.fillStyle = ion.flash > 0.2 ? '#fda4af' : '#e11d48';
+                        fCtx.fill();
+                    }
+
+                    // Tia bơm (980 / 1480 nm) chạy dọc lõi
+                    if (pumpPct > 0) {
+                        const pAlpha = (pumpPct / 100) * 0.65;
+                        fCtx.beginPath();
+                        for (let sx = 0; sx <= fiberW - 24; sx += 8) {
+                            const sy = cy + Math.sin(sx * 0.08 - timestamp * 0.012) * (coreH * 0.28);
+                            if (sx === 0) fCtx.moveTo(fiberX + 12 + sx, sy);
+                            else fCtx.lineTo(fiberX + 12 + sx, sy);
+                        }
+                        fCtx.strokeStyle = `rgba(56, 189, 248, ${pAlpha})`;
+                        fCtx.lineWidth = 1.6;
+                        fCtx.stroke();
+                    }
+
+                    // Photon tín hiệu 1550 nm di chuyển và tăng biên độ/số lượng khi đi qua vùng bơm
+                    signalPhotons.forEach(ph => {
+                        ph.xRatio += dt * (0.38 + (inputSigPct / 100) * 0.22);
+                        if (ph.xRatio > 1) ph.xRatio -= 1;
+
+                        const px = fiberX + 14 + ph.xRatio * (fiberW - 28);
+                        const py = cy + ph.yOffset * (coreH * 0.36);
+                        const localGain = 1 + ph.xRatio * (gainFactor - 0.85);
+                        const radius = Math.max(3, Math.min(8.5, 3.6 * Math.sqrt(Math.max(0.4, localGain))));
+
+                        fCtx.beginPath();
+                        fCtx.arc(px, py, radius, 0, Math.PI * 2);
+                        fCtx.fillStyle = ph.xRatio > 0.55 ? '#67e8f9' : '#fb7185';
+                        fCtx.shadowBlur = 10;
+                        fCtx.shadowColor = ph.xRatio > 0.55 ? '#22d3ee' : '#f43f5e';
+                        fCtx.fill();
+                        fCtx.shadowBlur = 0;
+                    });
+                }
+
+                // Vẽ dạng sóng tín hiệu trước (xanh lam) và sau khuếch đại (hồng-đỏ)
+                const wWidth = edfaWaveCanvas.width / dpr;
+                const wHeight = edfaWaveCanvas.height / dpr;
+                if (wWidth > 0 && wHeight > 0) {
+                    wCtx.clearRect(0, 0, wWidth, wHeight);
+
+                    const { gainDb } = computeEdfaMetrics();
+                    const midY = wHeight * 0.52;
+                    const baseAmp = Math.min(wHeight * 0.16, 10 + (inputSigPct / 100) * 14);
+                    const ampRatio = Math.max(0.35, Math.min(2.35, Math.pow(10, gainDb / 28)));
+                    const outAmp = Math.min(wHeight * 0.42, baseAmp * ampRatio);
+
+                    // Trục giữa
+                    wCtx.strokeStyle = 'rgba(71, 85, 105, 0.3)';
+                    wCtx.beginPath();
+                    wCtx.moveTo(10, midY);
+                    wCtx.lineTo(wWidth - 10, midY);
+                    wCtx.stroke();
+
+                    // Sóng tín hiệu vào
+                    wCtx.beginPath();
+                    for (let x = 10; x < wWidth - 10; x += 2) {
+                        const phase = x * 0.055 - timestamp * 0.008;
+                        const env = 0.65 + 0.35 * Math.sin(x * 0.02 + timestamp * 0.003);
+                        const y = midY + Math.sin(phase) * baseAmp * env;
+                        if (x === 10) wCtx.moveTo(x, y);
+                        else wCtx.lineTo(x, y);
+                    }
+                    wCtx.strokeStyle = '#38bdf8';
+                    wCtx.lineWidth = 1.8;
+                    wCtx.stroke();
+
+                    // Sóng tín hiệu ra sau EDFA
+                    wCtx.beginPath();
+                    for (let x = 10; x < wWidth - 10; x += 2) {
+                        const phase = x * 0.055 - timestamp * 0.008;
+                        const env = 0.65 + 0.35 * Math.sin(x * 0.02 + timestamp * 0.003);
+                        const y = midY + Math.sin(phase) * outAmp * env;
+                        if (x === 10) wCtx.moveTo(x, y);
+                        else wCtx.lineTo(x, y);
+                    }
+                    wCtx.strokeStyle = '#fb7185';
+                    wCtx.lineWidth = 2.4;
+                    wCtx.stroke();
+                }
+
+                requestAnimationFrame(renderEdfaLab);
+            }
+
+            updateEdfaReadouts();
+            requestAnimationFrame(renderEdfaLab);
+
+
+            // =========================================================================
+            // 5. BÀI TRẮC NGHIỆM NHANH 3 CÂU HỎI VỀ ERBIUM
+            // =========================================================================
+            const erQuizQuestions = [
+                {
+                    question: '1. Vì sao Erbium đặc biệt quan trọng trong hệ thống truyền dẫn quang học EDFA?',
+                    options: [
+                        'Ion Er³⁺ phát xạ quang học quanh bước sóng ~1550 nm — trùng cửa sổ suy hao thấp của sợi quang silica',
+                        'Erbium làm sợi quang trở thành dây dẫn điện siêu dẫn',
+                        'Erbium phản xạ 100% ánh sáng khả kiến màu đỏ'
+                    ],
+                    correct: 0,
+                    explanation: 'Chính xác! Bước sóng ~1550 nm (băng C) là vùng suy hao thấp nhất của sợi quang silica, cho phép EDFA khuếch đại trực tiếp tín hiệu đường dài.'
+                },
+                {
+                    question: '2. Cấu hình electron và số hiệu nguyên tử của Erbium là gì?',
+                    options: [
+                        'Z = 68, cấu hình electron [Xe] 4f¹² 6s²',
+                        'Z = 64, cấu hình electron [Xe] 4f⁷ 5d¹ 6s²',
+                        'Z = 26, cấu hình electron [Ar] 3d⁶ 4s²'
+                    ],
+                    correct: 0,
+                    explanation: 'Đúng vậy! Erbium có số hiệu nguyên tử Z = 68, nguyên tử khối ~167,26 u và cấu hình electron [Xe] 4f¹² 6s².'
+                },
+                {
+                    question: '3. Nguyên tố Erbium được phát hiện lần đầu năm 1843 bởi ai và tại địa danh nào?',
+                    options: [
+                        'Carl Gustaf Mosander — tại Ytterby, Thụy Điển',
+                        'Humphry Davy — tại Cornwall, Anh',
+                        'Antoine Lavoisier — tại Paris, Pháp'
+                    ],
+                    correct: 0,
+                    explanation: 'Tuyệt vời! Năm 1843, Carl Gustaf Mosander đã tách các phân đoạn từ quặng đất hiếm tại Ytterby, Thụy Điển, mở đầu cho việc phát hiện Erbium.'
+                }
+            ];
+
+            const erQuizContainer = document.getElementById('erQuizContainer');
+            const erQuizScore = document.getElementById('erQuizScore');
+            const resetErQuizBtn = document.getElementById('resetErQuizBtn');
+            let erUserAnswers = [null, null, null];
+
+            function renderErQuiz() {
+                erQuizContainer.innerHTML = '';
+                let score = 0;
+                erUserAnswers.forEach((ans, idx) => {
+                    if (ans === erQuizQuestions[idx].correct) score++;
+                });
+                erQuizScore.textContent = `${score} / ${erQuizQuestions.length}`;
+
+                erQuizQuestions.forEach((q, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between space-y-4';
+
+                    const title = document.createElement('h4');
+                    title.className = 'font-bold text-white text-sm sm:text-base leading-snug';
+                    title.textContent = q.question;
+                    card.appendChild(title);
+
+                    const optsBox = document.createElement('div');
+                    optsBox.className = 'space-y-2';
+
+                    q.options.forEach((optText, oIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        const chosen = erUserAnswers[qIdx];
+                        const answered = chosen !== null;
+
+                        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ';
+                        if (!answered) {
+                            cls += 'bg-slate-900/90 border-slate-800 hover:border-rose-400/60 text-slate-200';
+                        } else if (oIdx === q.correct) {
+                            cls += 'bg-emerald-950/75 border-emerald-400 text-emerald-200 font-semibold';
+                        } else if (oIdx === chosen) {
+                            cls += 'bg-rose-950/75 border-rose-500 text-rose-200';
+                        } else {
+                            cls += 'bg-slate-900/40 border-slate-800/60 text-slate-500';
+                        }
+
+                        btn.className = cls;
+                        btn.textContent = optText;
+                        btn.disabled = answered;
+                        btn.addEventListener('click', () => {
+                            erUserAnswers[qIdx] = oIdx;
+                            renderErQuiz();
+                        });
+                        optsBox.appendChild(btn);
+                    });
+
+                    card.appendChild(optsBox);
+
+                    const fb = document.createElement('div');
+                    if (erUserAnswers[qIdx] !== null) {
+                        const ok = erUserAnswers[qIdx] === q.correct;
+                        fb.className = `p-3 rounded-xl text-xs leading-relaxed ${
+                            ok
+                                ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
+                                : 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
+                        }`;
+                        fb.innerHTML = `<strong>${ok ? 'Chính xác!' : 'Chưa đúng!'}</strong> ${q.explanation}`;
+                    } else {
+                        fb.className = 'text-[11px] font-mono text-slate-500';
+                        fb.textContent = 'Chọn một đáp án để kiểm tra và xem giải thích.';
+                    }
+                    card.appendChild(fb);
+
+                    erQuizContainer.appendChild(card);
+                });
+            }
+
+            resetErQuizBtn.addEventListener('click', () => {
+                erUserAnswers = [null, null, null];
+                renderErQuiz();
+            });
+
+            renderErQuiz();
+        });
+    </script>
+</body>
+</html>
